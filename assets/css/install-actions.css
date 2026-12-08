@@ -14,3 +14,6 @@ a:is(.button,.game-primary,.game-store,.fp-store)[href*="play.google.com/store/a
 .fp-store:hover{background:#ffeeb0;border-color:#d99a00}
 @keyframes fp-gold-pulse{0%,100%{box-shadow:0 0 0 0 rgba(245,184,28,.55);transform:scale(1)}50%{box-shadow:0 0 0 8px rgba(245,184,28,0);transform:scale(1.04)}}
 @media(prefers-reduced-motion:reduce){.fp-store{animation:none}}
+a.availability{text-decoration:none;cursor:pointer;transition:transform .15s}
+a.availability:hover{transform:translateY(-1px);filter:brightness(1.12)}
+a.availability:focus-visible{outline:3px solid #4ade80;outline-offset:3px}
