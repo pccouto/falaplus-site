@@ -446,3 +446,27 @@ body.launch-popup-open{overflow:hidden}
 @media (min-width:720px){.plan-free-full .check-list{grid-template-columns:1fr 1fr}.plan-free-full .check-list li:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;min-width:50%}}
 @media (max-width:540px){.plan-free-full{padding:58px 20px 30px}.plan-free-full .included-tag{right:50%;transform:translateX(50%)}}
 .rate-card .rate-stars{color:#f5b81c!important;text-shadow:0 2px 0 rgba(180,120,0,.25)}
+
+.request-example {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-top: 1rem;
+}
+.request-example span {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .3rem .6rem;
+  border-radius: .65rem;
+  background: white;
+  color: #38244f;
+  font-weight: 800;
+}
+.request-example i { font-style: normal }
+.hero-copy .cta-row { margin-top: 1.15rem }
+.install-details { margin-top: .55rem; color: white; font-weight: 700 }
+
+@media (min-width: 900px) {
+  .home-discovery .hero .hero-copy h1 { font-size: clamp(3rem, 5vw, 4.5rem); }
+}

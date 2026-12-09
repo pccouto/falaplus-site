@@ -581,21 +581,6 @@ for (const lang of buildLanguages) {
   for (const key of Object.keys(THEMES)) if (liveIn(lang, key).length) built.push(SITE + buildTopic(lang, key))
 }
 if (!brOnly) built.push(SITE + buildTips())
-// Keep each localized homepage banner linked to the newest published Portuguese article.
-const newest = CATALOG.map((e, order) => ({ e, order, article: articleContent.get('pt:' + e.id) }))
-  .filter(x => x.article && x.e.pt?.live)
-  .sort((a, b) => b.article.date.localeCompare(a.article.date) || b.order - a.order)[0]
-if (!brOnly && newest) for (const lang of LANGS.filter(k => k !== 'br')) {
-  if (!articleContent.has(lang + ':' + newest.e.id)) continue
-  const p = lang === 'pt' ? 'index.html' : lang + '/index.html'
-  let html = readFileSync(join(ROOT, p), 'utf8')
-  const label = lang === 'pt' ? 'Artigo novo' : lang === 'en' ? 'New article' : 'Artículo nuevo'
-  html = html.replace(/(<strong data-latest-label>)[\s\S]*?(<\/strong>)/, (m, a, b) => a + label + b)
-  html = html.replace(/(<span data-latest-title>)[\s\S]*?(<\/span>)/, (m, a, b) => a + esc(newest.e[lang].title) + b)
-  html = html.replace(/(<a\b(?=[^>]*\bdata-latest-link\b)[^>]*\bhref=")[^"]+("[^>]*>)/, '$1' + pathOf(lang, newest.e.id) + '$2')
-  writeFileSync(join(ROOT, p), html)
-}
-
 // Every live catalog entry must have been built.
 for (const lang of buildLanguages) for (const e of CATALOG) if (e[lang]?.live && !built.includes(SITE + pathOf(lang, e.id))) throw new Error(`missing content file: ${lang}/${e[lang].slug}`)
 buildBrazilianPages(ROOT)
